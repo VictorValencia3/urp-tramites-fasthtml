@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Listado de Alumnos</h2>
+  <a class="btn btn-success" href="/alumnos/nuevo">Nuevo Alumno</a>
+</div>
+<table class="table table-striped table-bordered mt-3">
+  <thead>
+    <tr>
+      <th>Código</th>
+      <th>DNI</th>
+      <th>Nombres</th>
+      <th>Apellidos</th>
+      <th>Correo</th>
+      <th>Facultad</th>
+      <th>Carrera</th>
+      <th>Ciclo</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for a in alumnos %}
+    <tr>
+      <td>{{ a.codigo }}</td>
+      <td>{{ a.dni }}</td>
+      <td>{{ a.nombres }}</td>
+      <td>{{ a.apellidos }}</td>
+      <td>{{ a.correoInstitucional }}</td>
+      <td>{{ a.facultad or '' }}</td>
+      <td>{{ a.carrera or '' }}</td>
+      <td>{{ a.ciclo or '' }}</td>
+      <td>{{ a.estado }}</td>
+      <td>
+        <form method="post" action="/alumnos/eliminar/{{ a._id }}" style="display:inline">
+          <button class="btn btn-sm btn-success" type="submit" onclick="return confirm('¿Eliminar alumno y sus trámites?')">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

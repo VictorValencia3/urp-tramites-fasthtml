@@ -1,0 +1,93 @@
+/* URP Green & White Theme */
+:root {
+  --urp-green: #1e7a34;
+  --urp-light-green: #2d9f4e;
+  --urp-white: #ffffff;
+  --urp-light-gray: #f8f9fa;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--urp-light-gray);
+  color: #333;
+}
+
+header {
+  background-color: var(--urp-green);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header .navbar {
+  background-color: var(--urp-green) !important;
+}
+
+header .navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: var(--urp-white) !important;
+}
+
+header .nav-link {
+  color: var(--urp-white) !important;
+  margin: 0 8px;
+  transition: opacity 0.3s ease;
+}
+
+header .nav-link:hover {
+  opacity: 0.8;
+}
+
+/* Override Bootstrap primary color for buttons */
+.btn-primary {
+  background-color: var(--urp-green);
+  border-color: var(--urp-green);
+}
+
+.btn-primary:hover {
+  background-color: var(--urp-light-green);
+  border-color: var(--urp-light-green);
+}
+
+.btn-success {
+  background-color: var(--urp-green);
+  border-color: var(--urp-green);
+}
+
+.btn-success:hover {
+  background-color: var(--urp-light-green);
+  border-color: var(--urp-light-green);
+}
+
+.btn-outline-primary {
+  color: var(--urp-green);
+  border-color: var(--urp-green);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--urp-green);
+  border-color: var(--urp-green);
+}
+
+.badge-primary {
+  background-color: var(--urp-green);
+}
+
+.table-hover tbody tr:hover {
+  background-color: rgba(30, 122, 52, 0.05);
+}
+
+/* Flash messages */
+.flashes { list-style: none; padding: 0; }
+.flash-error { color: #900; }
+.flash-success { color: #060; }
+
+footer {
+  background-color: var(--urp-light-gray);
+  border-top: 2px solid var(--urp-green);
+  margin-top: 3rem;
+  padding-top: 2rem;
+}
+
+.container { max-width: 1100px; }

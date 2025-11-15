@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Registrar Trámite</h2>
+<form method="post" action="/tramites/crear" enctype="multipart/form-data" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Alumno</label>
+    <select class="form-select" name="alumno_id">
+      {% for a in alumnos %}
+      <option value="{{ a._id }}">{{ a.nombres }} {{ a.apellidos }} ({{ a.codigo }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Archivo</label>
+    <input class="form-control" type="file" name="archivo">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Tipo de archivo</label>
+    <select class="form-select" name="tipoArchivo">
+      <option value="PDF">PDF</option>
+      <option value="WORD">WORD</option>
+      <option value="EXCEL">EXCEL</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Área</label>
+    <input class="form-control" type="text" name="area">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Fecha Recepción</label>
+    <input class="form-control" type="date" name="fechaRecepcion">
+  </div>
+  <div class="col-12">
+    <label class="form-label">Observaciones</label>
+    <textarea class="form-control" name="observaciones" rows="3"></textarea>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Guardar Trámite</button>
+    <a class="btn btn-secondary ms-2" href="/tramites">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

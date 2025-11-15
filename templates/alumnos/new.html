@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Registrar Alumno</h2>
+<form method="post" action="/alumnos/crear" class="row g-3">
+  <div class="col-md-4">
+    <label class="form-label">Código</label>
+    <input class="form-control" type="text" name="codigo">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">DNI</label>
+    <input class="form-control" type="text" name="dni">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Correo Institucional</label>
+    <input class="form-control" type="email" name="correoInstitucional">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Nombres</label>
+    <input class="form-control" type="text" name="nombres">
+  </div>
+  <div class="col-md-6">
+    <label class="form-label">Apellidos</label>
+    <input class="form-control" type="text" name="apellidos">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Facultad</label>
+    <input class="form-control" type="text" name="facultad">
+  </div>
+  <div class="col-md-4">
+    <label class="form-label">Carrera</label>
+    <input class="form-control" type="text" name="carrera">
+  </div>
+  <div class="col-md-2">
+    <label class="form-label">Ciclo</label>
+    <input class="form-control" type="text" name="ciclo">
+  </div>
+  <div class="col-md-2">
+    <label class="form-label">Celular</label>
+    <input class="form-control" type="text" name="celular">
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Fecha Ingreso</label>
+    <input class="form-control" type="date" name="fechaIngreso">
+  </div>
+  <div class="col-md-3">
+    <label class="form-label">Estado</label>
+    <select class="form-select" name="estado">
+      <option value="ACTIVO">ACTIVO</option>
+      <option value="INACTIVO">INACTIVO</option>
+    </select>
+  </div>
+  <div class="col-12">
+    <button class="btn btn-primary" type="submit">Guardar</button>
+    <a class="btn btn-secondary ms-2" href="/alumnos">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

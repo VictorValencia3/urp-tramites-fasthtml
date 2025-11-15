@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Reporte Tramites</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #333; padding: 6px; }
+  </style>
+</head>
+<body>
+<h3>Reporte de Trámites</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Alumno</th>
+      <th>Código</th>
+      <th>Documento</th>
+      <th>Tipo</th>
+      <th>Estado</th>
+      <th>Fecha Recepción</th>
+      <th>Área</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.alumno }}</td>
+      <td>{{ r.codigo }}</td>
+      <td>{{ r.documento }}</td>
+      <td>{{ r.tipo }}</td>
+      <td>{{ r.estado }}</td>
+      <td>{{ r.fechaRecepcion }}</td>
+      <td>{{ r.area }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h2>Listado de Trámites</h2>
+  <a class="btn btn-success" href="/tramites/nuevo">Nuevo Trámite</a>
+</div>
+<table class="table table-striped table-bordered mt-3">
+  <thead>
+    <tr>
+      <th>Alumno</th>
+      <th>Codigo</th>
+      <th>Archivo</th>
+      <th>Tipo</th>
+      <th>Estado</th>
+      <th>Area</th>
+      <th>Fecha Recepción</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for t in tramites %}
+    <tr>
+      <td>{{ t.alumno_nombres }}</td>
+      <td>{{ t.alumno_codigo }}</td>
+      <td>{{ t.nombreArchivo }}</td>
+      <td>{{ t.tipoArchivo }}</td>
+      <td>{{ t.estado }}</td>
+      <td>{{ t.area }}</td>
+      <td>{{ t.fechaRecepcion }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" href="/tramites/archivo/{{ t._id }}">Descargar</a>
+        {% if t.estado == 'POR_CUMPLIR' %}
+          <form method="post" action="/tramites/estado/{{ t._id }}" style="display:inline">
+            <input type="hidden" name="nuevo_estado" value="CUMPLIDO">
+            <button class="btn btn-sm btn-success ms-1" type="submit">Marcar CUMPLIDO</button>
+          </form>
+        {% else %}
+          <form method="post" action="/tramites/estado/{{ t._id }}" style="display:inline">
+            <input type="hidden" name="nuevo_estado" value="POR_CUMPLIR">
+            <button class="btn btn-sm btn-warning ms-1" type="submit">Volver a POR_CUMPLIR</button>
+          </form>
+        {% endif %}
+        <form method="post" action="/tramites/eliminar/{{ t._id }}" style="display:inline">
+          <button class="btn btn-sm btn-success ms-1" type="submit" onclick="return confirm('¿Eliminar este trámite?')">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
